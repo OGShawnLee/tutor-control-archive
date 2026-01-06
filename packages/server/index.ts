@@ -53,23 +53,43 @@ Bun.serve({
         });
       },
     },
-    "/student/:enrollment": async (request) => {
-      const enrollment = request.params.enrollment;
-      const { data: student } = await StudentDAO.getOneByEnrollment(enrollment);
+    "/student/:enrollment": {
+      GET: async (request) => {
+        const enrollment = request.params.enrollment;
+        const { data: student } = await StudentDAO.getOneByEnrollment(
+          enrollment
+        );
 
-      if (student) {
-        return new Response(JSON.stringify(student), {
-          headers: { "Content-Type": "application/json" },
-        });
-      }
-
-      return new Response(
-        JSON.stringify({ error: "An unexcepted error occurred." }),
-        {
-          status: 500,
-          headers: { "Content-Type": "application/json" },
+        if (student) {
+          return new Response(JSON.stringify(student), {
+            headers: { "Content-Type": "application/json" },
+          });
         }
-      );
+
+        return new Response(
+          JSON.stringify({ error: "An unexcepted error occurred." }),
+          {
+            status: 500,
+            headers: { "Content-Type": "application/json" },
+          }
+        );
+      },
+      DELETE: async (request) => {
+        const enrollment = request.params.enrollment;
+        const { error } = await StudentDAO.deleteOneByEnrollment(enrollment);
+
+        if (error) {
+          return new Response(
+            JSON.stringify({ error: "An unexcepted error occurred." }),
+            {
+              status: 500,
+              headers: { "Content-Type": "application/json" },
+            }
+          );
+        }
+
+        return new Response(null, { status: 204 });
+      },
     },
   },
 });

@@ -43,4 +43,10 @@ export default class StudentDAO {
       ) as StudentSchema.StudentShape;
     });
   }
+
+  public static async deleteOneByEnrollment(enrollment: string) {
+    return Hook.useAwait(async () => {
+      return await mySQL`DELETE FROM Student WHERE enrollment = ${enrollment}`;
+    });
+  }
 }
