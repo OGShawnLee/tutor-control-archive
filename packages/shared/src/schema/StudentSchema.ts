@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import ProgramSchema from "./ProgramSchema";
 
 export namespace StudentSchema {
   const ENROLLMENT_REGEX = /^[0-9]{8}$/;
@@ -21,10 +22,28 @@ export namespace StudentSchema {
       v.maxLength(64, "Last name must be at most 64 characters long."),
       v.trim()
     ),
+    id_program: v.pipe(
+      v.union([v.string(), v.number()], "Program ID must be a string or a number"),
+      v.transform((input) => {
+        if (typeof input === "number") {
+          return input;
+        }
+
+        const parsed = Number(input.trim());
+
+        if (isNaN(parsed)) {
+          throw "Program ID must be a valid number.";
+        }
+
+        return parsed;
+      })
+    ),
   });
   const STUDENT_SCHEMA = v.object({
     ...INSERT_STUDENT_SCHEMA.entries,
     id_student: v.number(),
+    program_name: ProgramSchema.INSERT_PROGRAM_SCHEMA.entries.name,
+    program_acronym: ProgramSchema.INSERT_PROGRAM_SCHEMA.entries.acronym,
     created_at: v.date(),
   });
 

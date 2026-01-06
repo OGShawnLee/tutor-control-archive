@@ -13,7 +13,7 @@ import {
 } from "valibot";
 
 export namespace ProgramSchema {
-  const INSERT_PROGRAM_SCHEMA = object({
+  export const INSERT_PROGRAM_SCHEMA = object({
     acronym: pipe(
       string("Acronym must be a string"),
       minLength(2, "Acronym must be at least 2 characters long."),
@@ -23,8 +23,8 @@ export namespace ProgramSchema {
     ),
     name: pipe(
       string("Name must be a string"),
-      minLength(3, "Name must be at least 3 characters long."),
-      maxLength(64, "Name must be at most 64 characters long."),
+      minLength(8, "Name must be at least 8 characters long."),
+      maxLength(128, "Name must be at most 128 characters long."),
       trim()
     ),
   });

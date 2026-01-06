@@ -13,6 +13,7 @@ Bun.serve({
     "/program": {
       GET: async () => {
         const { data: programList } = await ProgramDAO.getAll();
+
         if (programList) {
           return new Response(JSON.stringify(programList), {
             headers: { "Content-Type": "application/json" },
@@ -36,6 +37,13 @@ Bun.serve({
             });
           }
 
+          if ((error.name = "ValiError")) {
+            return new Response(JSON.stringify({ error: error.message }), {
+              status: 400,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
+
           return new Response(JSON.stringify({ error: "An unexcepted error occurred." }), {
             status: 500,
             headers: { "Content-Type": "application/json" },
@@ -49,11 +57,13 @@ Bun.serve({
       GET: async (request) => {
         const id = request.params.id;
         const { data: program } = await ProgramDAO.getOne(id);
+
         if (program) {
           return new Response(JSON.stringify(program), {
             headers: { "Content-Type": "application/json" },
           });
         }
+
         return new Response(JSON.stringify({ error: "An unexcepted error occurred." }), {
           status: 500,
           headers: { "Content-Type": "application/json" },
@@ -62,12 +72,14 @@ Bun.serve({
       DELETE: async (request) => {
         const id = request.params.id;
         const { error } = await ProgramDAO.deleteOne(id);
+
         if (error) {
           return new Response(JSON.stringify({ error: "An unexcepted error occurred." }), {
             status: 500,
             headers: { "Content-Type": "application/json" },
           });
         }
+
         return new Response(null, { status: 204 });
       },
     },
@@ -93,6 +105,13 @@ Bun.serve({
 
         if (error) {
           if (error instanceof BusinessRuleException) {
+            return new Response(JSON.stringify({ error: error.message }), {
+              status: 400,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
+
+          if ((error.name = "ValiError")) {
             return new Response(JSON.stringify({ error: error.message }), {
               status: 400,
               headers: { "Content-Type": "application/json" },

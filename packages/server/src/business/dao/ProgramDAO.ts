@@ -8,6 +8,18 @@ export default class ProgramDAO {
     });
   }
 
+  public static async findOne(id: number) {
+    return Hook.useAwait(async () => {
+      const result = await mySQL`SELECT * FROM Program WHERE id_program = ${id}`;
+
+      if (result.length === 0) {
+        return undefined;
+      }
+
+      return ProgramSchema.getValidProgram(result[0]) as ProgramSchema.ProgramShape;
+    });
+  }
+
   public static async findOneByAcronym(acronym: string) {
     return Hook.useAwait(async () => {
       const result = await mySQL`SELECT * FROM Program WHERE acronym = ${acronym.toUpperCase()}`;

@@ -10,7 +10,8 @@ export default class StudentDAO {
 
   public static async findOneByEnrollment(enrollment: string) {
     return Hook.useAwait(async () => {
-      const result = await mySQL`SELECT * FROM Student WHERE enrollment = ${enrollment}`;
+      const result =
+        await mySQL`SELECT * FROM CompleteStudentView WHERE enrollment = ${enrollment}`;
 
       if (result.length === 0) {
         return undefined;
@@ -22,21 +23,22 @@ export default class StudentDAO {
 
   public static async getAll() {
     return Hook.useAwait(async () => {
-      const result = await mySQL`SELECT * FROM Student`;
+      const result = await mySQL`SELECT * FROM CompleteStudentView`;
       return result.map(StudentSchema.getValidStudent) as StudentSchema.StudentShape[];
     });
   }
 
   public static async getOneByEnrollment(enrollment: string) {
     return Hook.useAwait(async () => {
-      const result = await mySQL`SELECT * FROM Student WHERE enrollment = ${enrollment}`;
+      const result =
+        await mySQL`SELECT * FROM CompleteStudentView WHERE enrollment = ${enrollment}`;
       return StudentSchema.getValidStudent(result[0]) as StudentSchema.StudentShape;
     });
   }
 
   public static async deleteOneByEnrollment(enrollment: string) {
     return Hook.useAwait(async () => {
-      return await mySQL`DELETE FROM Student WHERE enrollment = ${enrollment}`;
+      return await mySQL`DELETE FROM CompleteStudentView WHERE enrollment = ${enrollment}`;
     });
   }
 }
