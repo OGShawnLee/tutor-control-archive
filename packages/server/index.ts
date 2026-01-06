@@ -10,9 +10,9 @@ Bun.serve({
     "/": () => new Response("Hello, Daima!"),
     "/student": {
       GET: async () => {
-        const { data: studentList, status, error } = await StudentDAO.getAll();
+        const { data: studentList } = await StudentDAO.getAll();
 
-        if (status === "Success") {
+        if (studentList) {
           return new Response(JSON.stringify(studentList), {
             headers: { "Content-Type": "application/json" },
           });
@@ -28,7 +28,7 @@ Bun.serve({
       },
       POST: async (request) => {
         const object = Object.fromEntries((await request.formData()).entries());
-        const { data, error } = await StudentService.createOne(object);
+        const { error } = await StudentService.createOne(object);
 
         if (error) {
           if (error instanceof BusinessRuleException) {
@@ -55,13 +55,9 @@ Bun.serve({
     },
     "/student/:enrollment": async (request) => {
       const enrollment = request.params.enrollment;
-      const {
-        data: student,
-        status,
-        error,
-      } = await StudentDAO.getOneByEnrollment(enrollment);
+      const { data: student } = await StudentDAO.getOneByEnrollment(enrollment);
 
-      if (status === "Success") {
+      if (student) {
         return new Response(JSON.stringify(student), {
           headers: { "Content-Type": "application/json" },
         });
