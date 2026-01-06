@@ -11,7 +11,8 @@
     "paths": {
       "@business/*": ["src/business/*"],
       "@common/*": ["src/common/*"],
-      "@db": ["src/db/db.ts"]
+      "@db": ["src/db/db.ts"],
+      "@services/*": ["src/services/*"]
     },
 
     // Bundler mode

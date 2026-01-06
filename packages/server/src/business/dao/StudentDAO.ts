@@ -2,6 +2,29 @@ import mySQL from "@db";
 import { Hook, StudentSchema } from "shared";
 
 export default class StudentDAO {
+  public static async createOne(data: unknown) {
+    return Hook.useAwait(async () => {
+      return await mySQL`INSERT INTO Student ${mySQL(
+        StudentSchema.getValidInsertStudent(data)
+      )}`;
+    });
+  }
+
+  public static async findOneByEnrollment(enrollment: string) {
+    return Hook.useAwait(async () => {
+      const result =
+        await mySQL`SELECT * FROM Student WHERE enrollment = ${enrollment}`;
+
+      if (result.length === 0) {
+        return undefined;
+      }
+
+      return StudentSchema.getValidStudent(
+        result[0]
+      ) as StudentSchema.StudentShape;
+    });
+  }
+
   public static async getAll() {
     return Hook.useAwait(async () => {
       const result = await mySQL`SELECT * FROM Student`;
