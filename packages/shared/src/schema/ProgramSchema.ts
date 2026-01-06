@@ -1,0 +1,49 @@
+import type { InferOutput } from "valibot";
+import {
+  date,
+  maxLength,
+  minLength,
+  number,
+  object,
+  parse,
+  pipe,
+  string,
+  toUpperCase,
+  trim,
+} from "valibot";
+
+export namespace ProgramSchema {
+  const INSERT_PROGRAM_SCHEMA = object({
+    acronym: pipe(
+      string("Acronym must be a string"),
+      minLength(2, "Acronym must be at least 2 characters long."),
+      maxLength(8, "Acronym must be at most 8 characters long."),
+      toUpperCase(),
+      trim()
+    ),
+    name: pipe(
+      string("Name must be a string"),
+      minLength(3, "Name must be at least 3 characters long."),
+      maxLength(64, "Name must be at most 64 characters long."),
+      trim()
+    ),
+  });
+  const PROGRAM_SCHEMA = object({
+    ...INSERT_PROGRAM_SCHEMA.entries,
+    id_program: number(),
+    created_at: date(),
+  });
+
+  export type InsertProgramShape = InferOutput<typeof INSERT_PROGRAM_SCHEMA>;
+  export type ProgramShape = InferOutput<typeof PROGRAM_SCHEMA>;
+
+  export function getValidProgram(data: unknown) {
+    return parse(PROGRAM_SCHEMA, data);
+  }
+
+  export function getValidInsertProgram(data: unknown) {
+    return parse(INSERT_PROGRAM_SCHEMA, data);
+  }
+}
+
+export default ProgramSchema;
