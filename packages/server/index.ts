@@ -18,10 +18,13 @@ Bun.serve({
           });
         }
 
-        return new Response(JSON.stringify({ error }), {
-          status: 500,
-          headers: { "Content-Type": "application/json" },
-        });
+        return new Response(
+          JSON.stringify({ error: "An unexcepted error occurred." }),
+          {
+            status: 500,
+            headers: { "Content-Type": "application/json" },
+          }
+        );
       },
       POST: async (request) => {
         const object = Object.fromEntries((await request.formData()).entries());
@@ -64,10 +67,13 @@ Bun.serve({
         });
       }
 
-      return new Response(JSON.stringify({ error }), {
-        status: 500,
-        headers: { "Content-Type": "application/json" },
-      });
+      return new Response(
+        JSON.stringify({ error: "An unexcepted error occurred." }),
+        {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
     },
   },
 });
