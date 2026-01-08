@@ -5,6 +5,6 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "cd packages/server && bun index"
+    "server": "cd packages/server && bun index"
   }
 }
