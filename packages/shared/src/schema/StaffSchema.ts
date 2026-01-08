@@ -1,5 +1,4 @@
 import * as v from "valibot";
-import ProgramSchema from "./ProgramSchema";
 
 export namespace StaffSchema {
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
