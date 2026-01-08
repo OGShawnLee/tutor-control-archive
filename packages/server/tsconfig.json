@@ -11,6 +11,7 @@
     "paths": {
       "@business/*": ["src/business/*"],
       "@common/*": ["src/common/*"],
+      "@controller/*": ["src/controller/*"],
       "@db": ["src/db/db.ts"],
       "@services/*": ["src/services/*"]
     },

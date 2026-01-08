@@ -3,6 +3,7 @@ import ProgramDAO from "@business/dao/ProgramDAO";
 import StudentDAO from "@business/dao/StudentDAO";
 import StudentService from "@business/service/StudentService";
 import ProgramService from "@business/service/ProgramService";
+import StaffController from "@controller/StaffController";
 
 const PORT = 3000;
 
@@ -83,7 +84,21 @@ Bun.serve({
         return new Response(null, { status: 204 });
       },
     },
-
+    "/staff": {
+      GET: StaffController.getAll,
+      POST: async (request) => {
+        const object = Object.fromEntries((await request.formData()).entries());
+        return StaffController.createOne(object);
+      },
+    },
+    "/staff/:id": {
+      GET: async (request) => {
+        return StaffController.getOne(request.params.id);
+      },
+      DELETE: async (request) => {
+        return StaffController.deleteOne(request.params.id);
+      },
+    },
     "/student": {
       GET: async () => {
         const { data: studentList } = await StudentDAO.getAll();

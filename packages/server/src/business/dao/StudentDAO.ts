@@ -38,7 +38,7 @@ export default class StudentDAO {
 
   public static async deleteOneByEnrollment(enrollment: string) {
     return Hook.useAwait(async () => {
-      return await mySQL`DELETE FROM CompleteStudentView WHERE enrollment = ${enrollment}`;
+      return await mySQL`DELETE FROM Student WHERE enrollment = ${enrollment}`;
     });
   }
 }
