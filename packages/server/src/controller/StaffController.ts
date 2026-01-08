@@ -5,6 +5,7 @@ import StaffService from "@business/service/StaffService";
 export default class StaffController {
   public static async createOne(data: unknown) {
     const { error } = await StaffService.createOne(data);
+
     if (error) {
       if (error instanceof BusinessRuleException) {
         return new Response(JSON.stringify({ error: error.message }), {
@@ -61,6 +62,7 @@ export default class StaffController {
 
   public static async deleteOne(id: string) {
     const { error } = await StaffDAO.deleteOne(id);
+
     if (error) {
       return new Response(JSON.stringify({ error: "An unexcepted error occurred." }), {
         status: 500,

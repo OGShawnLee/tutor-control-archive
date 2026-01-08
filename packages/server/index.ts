@@ -4,6 +4,7 @@ import StudentDAO from "@business/dao/StudentDAO";
 import StudentService from "@business/service/StudentService";
 import ProgramService from "@business/service/ProgramService";
 import StaffController from "@controller/StaffController";
+import ProgramController from "@controller/ProgramController";
 
 const PORT = 3000;
 
@@ -12,76 +13,18 @@ Bun.serve({
   routes: {
     "/": () => new Response("Hello, Daima!"),
     "/program": {
-      GET: async () => {
-        const { data: programList } = await ProgramDAO.getAll();
-
-        if (programList) {
-          return new Response(JSON.stringify(programList), {
-            headers: { "Content-Type": "application/json" },
-          });
-        }
-
-        return new Response(JSON.stringify({ error: "An unexcepted error occurred." }), {
-          status: 500,
-          headers: { "Content-Type": "application/json" },
-        });
-      },
+      GET: ProgramController.getAll,
       POST: async (request) => {
         const object = Object.fromEntries((await request.formData()).entries());
-        const { error } = await ProgramService.createOne(object);
-
-        if (error) {
-          if (error instanceof BusinessRuleException) {
-            return new Response(JSON.stringify({ error: error.message }), {
-              status: 400,
-              headers: { "Content-Type": "application/json" },
-            });
-          }
-
-          if ((error.name = "ValiError")) {
-            return new Response(JSON.stringify({ error: error.message }), {
-              status: 400,
-              headers: { "Content-Type": "application/json" },
-            });
-          }
-
-          return new Response(JSON.stringify({ error: "An unexcepted error occurred." }), {
-            status: 500,
-            headers: { "Content-Type": "application/json" },
-          });
-        }
-
-        return new Response(null, { status: 201 });
+        return ProgramController.createOne(object);
       },
     },
     "/program/:id": {
       GET: async (request) => {
-        const id = request.params.id;
-        const { data: program } = await ProgramDAO.getOne(id);
-
-        if (program) {
-          return new Response(JSON.stringify(program), {
-            headers: { "Content-Type": "application/json" },
-          });
-        }
-
-        return new Response(JSON.stringify({ error: "An unexcepted error occurred." }), {
-          status: 500,
-          headers: { "Content-Type": "application/json" },
-        });
+        return ProgramController.getOne(request.params.id);
       },
       DELETE: async (request) => {
-        const id = request.params.id;
-        const { error } = await ProgramDAO.deleteOne(id);
-
-        if (error) {
-          return new Response(JSON.stringify({ error: "An unexcepted error occurred." }), {
-            status: 500,
-            headers: { "Content-Type": "application/json" },
-          });
-        }
-
-        return new Response(null, { status: 204 });
+        return ProgramController.deleteOne(request.params.id);
       },
     },
     "/staff": {
