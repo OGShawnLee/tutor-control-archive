@@ -13,7 +13,8 @@
       "@common/*": ["src/common/*"],
       "@controller/*": ["src/controller/*"],
       "@db": ["src/db/db.ts"],
-      "@services/*": ["src/services/*"]
+      "@services/*": ["src/services/*"],
+      "@Utility": ["src/Utility.ts"]
     },
 
     // Bundler mode

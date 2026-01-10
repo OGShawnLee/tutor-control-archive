@@ -4,6 +4,7 @@
   "type": "module",
   "private": true,
   "dependencies": {
+    "hono": "^4.11.3",
     "shared": "workspace:*"
   },
   "devDependencies": {
