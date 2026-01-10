@@ -7,6 +7,9 @@
     },
     "packages/server": {
       "name": "server",
+      "dependencies": {
+        "shared": "workspace:*",
+      },
       "devDependencies": {
         "@types/bun": "latest",
       },

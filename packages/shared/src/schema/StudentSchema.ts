@@ -1,5 +1,6 @@
 import * as v from "valibot";
 import ProgramSchema from "./ProgramSchema";
+import { getForeignKeySchema } from "./Common";
 
 export namespace StudentSchema {
   const ENROLLMENT_REGEX = /^[0-9]{8}$/;
@@ -22,22 +23,7 @@ export namespace StudentSchema {
       v.maxLength(64, "Last name must be at most 64 characters long."),
       v.trim()
     ),
-    id_program: v.pipe(
-      v.union([v.string(), v.number()], "Program ID must be a string or a number"),
-      v.transform((input) => {
-        if (typeof input === "number") {
-          return input;
-        }
-
-        const parsed = Number(input.trim());
-
-        if (isNaN(parsed)) {
-          throw "Program ID must be a valid number.";
-        }
-
-        return parsed;
-      })
-    ),
+    id_program: getForeignKeySchema("Student ID"),
   });
   const STUDENT_SCHEMA = v.object({
     ...INSERT_STUDENT_SCHEMA.entries,

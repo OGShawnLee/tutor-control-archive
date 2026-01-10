@@ -8,6 +8,18 @@ export default class StudentDAO {
     });
   }
 
+  public static async findOne(id: number) {
+    return Hook.useAwait(async () => {
+      const result = await mySQL`SELECT * FROM CompleteStudentView WHERE id_student = ${id}`;
+
+      if (result.length === 0) {
+        return undefined;
+      }
+
+      return StudentSchema.getValidStudent(result[0]) as StudentSchema.StudentShape;
+    });
+  }
+
   public static async findOneByEnrollment(enrollment: string) {
     return Hook.useAwait(async () => {
       const result =

@@ -1,6 +1,7 @@
+import IssueController from "@controller/IssueController";
+import ProgramController from "@controller/ProgramController";
 import StaffController from "@controller/StaffController";
 import StudentController from "@controller/StudentController";
-import ProgramController from "@controller/ProgramController";
 
 const PORT = 3000;
 
@@ -8,6 +9,21 @@ Bun.serve({
   port: PORT,
   routes: {
     "/": () => new Response("Hello, Daima!"),
+    "/issue": {
+      GET: IssueController.getAll,
+      POST: async (request) => {
+        const object = Object.fromEntries((await request.formData()).entries());
+        return IssueController.createOne(object);
+      },
+    },
+    "/issue/:id": {
+      GET: async (request) => {
+        return IssueController.getOne(request.params.id);
+      },
+      DELETE: async (request) => {
+        return IssueController.deleteOne(request.params.id);
+      },
+    },
     "/program": {
       GET: ProgramController.getAll,
       POST: async (request) => {

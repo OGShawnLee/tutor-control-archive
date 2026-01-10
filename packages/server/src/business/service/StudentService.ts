@@ -27,7 +27,7 @@ export default class StudentService {
 
       if (existingProgramResult.data == undefined) {
         throw new BusinessRuleException(
-          "Cannot create Student because their Program does not exist."
+          "Cannot create Student because associated Program does not exist."
         );
       }
 
