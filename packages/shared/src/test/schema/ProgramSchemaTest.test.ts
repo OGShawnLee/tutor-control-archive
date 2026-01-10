@@ -52,6 +52,48 @@ describe("ProgramSchema", () => {
           ProgramSchema.getValidProgram({ ...PROGRAM, acronym: undefined });
         }).toThrow();
       });
+
+      test("Should throw when given an acronym too short (MIN--)", () => {
+        const acronym = "A".repeat(ProgramSchema.MIN_ACRONYM_LENGTH - 1);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, acronym });
+        }).toThrow();
+      });
+
+      test("Should pass when given an acronym with the minimum length (MIN)", () => {
+        const acronym = "A".repeat(ProgramSchema.MIN_ACRONYM_LENGTH);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, acronym });
+        }).not.toThrow();
+      });
+
+      test("Should pass when given an acronym with the minimum length + 1 (MIN++)", () => {
+        const acronym = "A".repeat(ProgramSchema.MIN_ACRONYM_LENGTH + 1);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, acronym });
+        }).not.toThrow();
+      });
+
+      test("Should pass when given an acronym with the maximum length - 1 (MAX--)", () => {
+        const acronym = "A".repeat(ProgramSchema.MAX_ACRONYM_LENGTH - 1);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, acronym });
+        }).not.toThrow();
+      });
+
+      test("Should pass when given an acronym with the maximum length (MAX)", () => {
+        const acronym = "A".repeat(ProgramSchema.MAX_ACRONYM_LENGTH);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, acronym });
+        }).not.toThrow();
+      });
+
+      test("Should throw when given an acronym with the maximum length + 1 (MAX++)", () => {
+        const acronym = "A".repeat(ProgramSchema.MAX_ACRONYM_LENGTH + 1);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, acronym });
+        }).toThrow();
+      });
     });
 
     describe("name", () => {
@@ -70,6 +112,48 @@ describe("ProgramSchema", () => {
       test("Should throw when given an undefined name", () => {
         expect(() => {
           ProgramSchema.getValidProgram({ ...PROGRAM, name: undefined });
+        }).toThrow();
+      });
+
+      test("Should throw when given an name too short (MIN--)", () => {
+        const name = "A".repeat(ProgramSchema.MIN_NAME_LENGTH - 1);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, name });
+        }).toThrow();
+      });
+
+      test("Should pass when given an name with the minimum length (MIN)", () => {
+        const name = "A".repeat(ProgramSchema.MIN_NAME_LENGTH);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, name });
+        }).not.toThrow();
+      });
+
+      test("Should pass when given an name with the minimum length + 1 (MIN++)", () => {
+        const name = "A".repeat(ProgramSchema.MIN_NAME_LENGTH + 1);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, name });
+        }).not.toThrow();
+      });
+
+      test("Should pass when given a name with the maximum length - 1 (MAX--)", () => {
+        const name = "A".repeat(ProgramSchema.MAX_NAME_LENGTH - 1);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, name });
+        }).not.toThrow();
+      });
+
+      test("Should pass when given a name with the maximum length (MAX)", () => {
+        const name = "A".repeat(ProgramSchema.MAX_NAME_LENGTH);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, name });
+        }).not.toThrow();
+      });
+
+      test("Should throw when given a name with the maximum length + 1 (MAX++)", () => {
+        const name = "A".repeat(ProgramSchema.MAX_NAME_LENGTH + 1);
+        expect(() => {
+          ProgramSchema.getValidProgram({ ...PROGRAM, name });
         }).toThrow();
       });
     });

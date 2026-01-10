@@ -13,18 +13,22 @@ import {
 } from "valibot";
 
 export namespace ProgramSchema {
+  export const MIN_ACRONYM_LENGTH = 2;
+  export const MAX_ACRONYM_LENGTH = 8;
+  export const MIN_NAME_LENGTH = 8;
+  export const MAX_NAME_LENGTH = 128;
   export const INSERT_PROGRAM_SCHEMA = object({
     acronym: pipe(
       string("Acronym must be a string"),
-      minLength(2, "Acronym must be at least 2 characters long."),
-      maxLength(8, "Acronym must be at most 8 characters long."),
+      minLength(MIN_ACRONYM_LENGTH, "Acronym must be at least 2 characters long."),
+      maxLength(MAX_ACRONYM_LENGTH, "Acronym must be at most 8 characters long."),
       toUpperCase(),
       trim()
     ),
     name: pipe(
       string("Name must be a string"),
-      minLength(8, "Name must be at least 8 characters long."),
-      maxLength(128, "Name must be at most 128 characters long."),
+      minLength(MIN_NAME_LENGTH, "Name must be at least 8 characters long."),
+      maxLength(MAX_NAME_LENGTH, "Name must be at most 128 characters long."),
       trim()
     ),
   });
