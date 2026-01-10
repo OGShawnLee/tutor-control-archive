@@ -5,8 +5,8 @@ import { Hook, ProgramSchema } from "shared";
 export default class ProgramService {
   public static async createOne(data: unknown) {
     return Hook.useAwait(async () => {
-      const Program = ProgramSchema.getValidInsertProgram(data);
-      const { data: existingProgram, error } = await ProgramDAO.findOneByAcronym(Program.acronym);
+      const program = ProgramSchema.getValidInsertProgram(data);
+      const { data: existingProgram, error } = await ProgramDAO.findOneByAcronym(program.acronym);
 
       if (error) {
         throw error;
@@ -16,7 +16,7 @@ export default class ProgramService {
         throw new BusinessRuleException("Program with this acronym already exists.");
       }
 
-      const { error: err } = await ProgramDAO.createOne(Program);
+      const { error: err } = await ProgramDAO.createOne(program);
 
       if (err) {
         throw err;
