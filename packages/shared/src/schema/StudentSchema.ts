@@ -4,6 +4,11 @@ import { getForeignKeySchema } from "./Common";
 
 export namespace StudentSchema {
   const ENROLLMENT_REGEX = /^[0-9]{8}$/;
+  export const ENROLLMENT_LENGTH = 8;
+  export const MIN_NAME_LENGTH = 3;
+  export const MAX_NAME_LENGTH = 64;
+  export const MIN_LAST_NAME_LENGTH = 3;
+  export const MAX_LAST_NAME_LENGTH = 64;
   const INSERT_STUDENT_SCHEMA = v.object({
     enrollment: v.pipe(
       v.string("Enrollment must be a string"),
