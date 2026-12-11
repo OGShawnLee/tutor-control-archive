@@ -1,0 +1,14 @@
+{
+  "name": "shared",
+  "module": "index.ts",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "valibot": "^1.2.0"
+  }
+}

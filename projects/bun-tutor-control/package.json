@@ -1,0 +1,10 @@
+{
+  "name": "daima",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "server": "cd packages/server && bun index"
+  }
+}
